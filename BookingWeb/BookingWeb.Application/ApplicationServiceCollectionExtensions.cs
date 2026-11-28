@@ -1,4 +1,8 @@
 using System.Reflection;
+using BookingWeb.Application.Admin;
+using BookingWeb.Application.Auth;
+using BookingWeb.Application.Bookings;
+using BookingWeb.Application.Common.Interfaces;
 using BookingWeb.Application.Common.Mapping;
 using BookingWeb.Application.Listings;
 using FluentValidation;
@@ -20,6 +24,8 @@ public static class ApplicationServiceCollectionExtensions
             .WithScopedLifetime());
 
         services.TryAddSingleton(TimeProvider.System);
+        
+        services.AddSingleton<ILocationObfuscator, LocationObfuscator>();
 
         MappingConfig.RegisterMappings();
         return services;

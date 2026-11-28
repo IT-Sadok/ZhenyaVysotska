@@ -1,7 +1,7 @@
 using BookingWeb.Application;
 using BookingWeb.Application.Admin;
 using BookingWeb.Application.Auth;
-using BookingWeb.Application.Interfaces;
+using BookingWeb.Application.Common.Interfaces;
 using BookingWeb.Application.Listings;
 using BookingWeb.Application.Profiles;
 using Microsoft.Extensions.DependencyInjection;
@@ -32,6 +32,18 @@ public sealed class ApplicationServiceCollectionExtensionsTests
         var descriptor = services.Where(d => d.ServiceType == serviceType).ShouldHaveSingleItem();
         descriptor.ImplementationType.ShouldBe(implementationType);
         descriptor.Lifetime.ShouldBe(ServiceLifetime.Scoped);
+    }
+
+    [Fact]
+    public void AddApplication_ShouldRegisterLocationObfuscatorAsSingleton_WhenCalled()
+    {
+        var services = new ServiceCollection();
+
+        services.AddApplication();
+
+        var descriptor = services.Where(d => d.ServiceType == typeof(ILocationObfuscator)).ShouldHaveSingleItem();
+        descriptor.ImplementationType.ShouldBe(typeof(LocationObfuscator));
+        descriptor.Lifetime.ShouldBe(ServiceLifetime.Singleton);
     }
 
     [Fact]
