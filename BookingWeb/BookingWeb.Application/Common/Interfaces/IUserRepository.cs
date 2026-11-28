@@ -1,6 +1,8 @@
+using BookingWeb.Application.Admin;
+using BookingWeb.Application.Auth;
 using BookingWeb.Application.Models;
 
-namespace BookingWeb.Application.Interfaces;
+namespace BookingWeb.Application.Common.Interfaces;
 
 public interface IUserRepository
 {

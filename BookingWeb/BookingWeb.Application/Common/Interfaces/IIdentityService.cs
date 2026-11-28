@@ -1,7 +1,9 @@
+using BookingWeb.Application.Admin;
+using BookingWeb.Application.Auth;
 using BookingWeb.Application.Models;
 using BookingWeb.Application.Results;
 
-namespace BookingWeb.Application.Interfaces;
+namespace BookingWeb.Application.Common.Interfaces;
 
 public interface IIdentityService
 {
@@ -17,5 +19,4 @@ public interface IIdentityService
     Task<Result<UserDto>> GetUserByIdAsync(Guid userId, CancellationToken ct = default);
     
     Task<PagedResult<UserDto>> GetUsersAsync(UserFilterDto filter, CancellationToken ct = default);
-
 }
