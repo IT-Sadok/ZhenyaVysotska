@@ -6,7 +6,7 @@ using System.Text;
 using System.Text.Json;
 using BookingWeb.Application.Geocoding;
 using BookingWeb.Application.Common.Interfaces;
-using BookingWeb.Application.Results;
+using BookingWeb.Application.Common.Results;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;

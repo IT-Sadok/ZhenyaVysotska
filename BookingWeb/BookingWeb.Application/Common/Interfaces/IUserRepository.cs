@@ -1,6 +1,6 @@
 using BookingWeb.Application.Admin;
 using BookingWeb.Application.Auth;
-using BookingWeb.Application.Models;
+using BookingWeb.Application.Common.Models;
 
 namespace BookingWeb.Application.Common.Interfaces;
 

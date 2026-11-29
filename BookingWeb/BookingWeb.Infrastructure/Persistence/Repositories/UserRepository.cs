@@ -2,7 +2,7 @@ using BookingWeb.Application.Admin;
 using BookingWeb.Application.Auth;
 using BookingWeb.Application.Common.Constants;
 using BookingWeb.Application.Common.Interfaces;
-using BookingWeb.Application.Models;
+using BookingWeb.Application.Common.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace BookingWeb.Infrastructure.Persistence.Repositories;

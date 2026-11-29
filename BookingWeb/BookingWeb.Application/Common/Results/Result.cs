@@ -1,6 +1,4 @@
-using BookingWeb.Application.Models;
-
-namespace BookingWeb.Application.Results;
+namespace BookingWeb.Application.Common.Results;
 
 public class Result
 {

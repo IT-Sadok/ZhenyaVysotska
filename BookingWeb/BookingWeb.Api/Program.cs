@@ -1,6 +1,6 @@
-using BookingWeb.Api;
 using BookingWeb.Api.Authentication;
 using BookingWeb.Api.Extensions;
+using BookingWeb.Api.Handlers;
 using BookingWeb.Api.OpenApi;
 using BookingWeb.Api.RateLimiting;
 using BookingWeb.Api.Validation;
@@ -23,7 +23,7 @@ builder.Services.AddProblemDetails();
 
 builder.Services.AddApiRateLimiting(builder.Configuration);
 
-builder.Services.AddEndpointGroups(typeof(Program).Assembly);
+builder.Services.AddEndpointGroups(typeof(BookingWeb.Api.Program).Assembly);
 
 builder.Services.AddOpenApi(options =>
 {
@@ -57,4 +57,7 @@ app.MapGroup("/api")
 
 app.Run();
 
-public partial class Program { }
+namespace BookingWeb.Api
+{
+    public partial class Program { }
+}

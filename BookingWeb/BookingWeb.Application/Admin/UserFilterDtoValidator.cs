@@ -1,5 +1,6 @@
 using BookingWeb.Application.Common.Constants;
 using BookingWeb.Domain;
+using BookingWeb.Domain.Constants;
 using FluentValidation;
 
 namespace BookingWeb.Application.Admin;

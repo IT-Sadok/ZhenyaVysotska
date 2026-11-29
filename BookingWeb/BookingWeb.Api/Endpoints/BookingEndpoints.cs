@@ -3,7 +3,7 @@ using BookingWeb.Application.Common.Interfaces;
 using BookingWeb.Application.Bookings;
 using BookingWeb.Application.Bookings.Requests;
 using BookingWeb.Application.Common.Constants;
-using BookingWeb.Application.Models;
+using BookingWeb.Application.Common.Models;
 
 namespace BookingWeb.Api.Endpoints;
 

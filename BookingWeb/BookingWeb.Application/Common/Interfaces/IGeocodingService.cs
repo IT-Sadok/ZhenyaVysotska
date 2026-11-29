@@ -1,5 +1,5 @@
+using BookingWeb.Application.Common.Results;
 using BookingWeb.Application.Geocoding;
-using BookingWeb.Application.Results;
 
 namespace BookingWeb.Application.Common.Interfaces;
 

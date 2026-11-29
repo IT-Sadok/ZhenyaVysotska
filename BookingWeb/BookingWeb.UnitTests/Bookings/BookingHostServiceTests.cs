@@ -1,6 +1,6 @@
 using BookingWeb.Application.Bookings;
 using BookingWeb.Application.Common.Interfaces;
-using BookingWeb.Application.Models;
+using BookingWeb.Application.Common.Models;
 using BookingWeb.Domain.Entities;
 using BookingWeb.Domain.ValueObjects;
 using BookingWeb.UnitTests.TestDoubles;

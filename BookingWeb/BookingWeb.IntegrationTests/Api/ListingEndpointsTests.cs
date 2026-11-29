@@ -1,9 +1,10 @@
 using System.Net;
 using System.Net.Http.Json;
+using BookingWeb.Application.Common.Models;
 using BookingWeb.Application.Listings;
 using BookingWeb.Application.Listings.Requests;
-using BookingWeb.Application.Models;
 using BookingWeb.Domain;
+using BookingWeb.Domain.Constants;
 using BookingWeb.IntegrationTests.Infrastructure;
 using Shouldly;
 

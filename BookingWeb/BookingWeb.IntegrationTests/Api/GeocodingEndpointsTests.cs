@@ -4,6 +4,7 @@ using System.Net.Http.Json;
 using BookingWeb.Api.RateLimiting;
 using BookingWeb.Application.Geocoding;
 using BookingWeb.Domain;
+using BookingWeb.Domain.Constants;
 using BookingWeb.IntegrationTests.Infrastructure;
 using Shouldly;
 

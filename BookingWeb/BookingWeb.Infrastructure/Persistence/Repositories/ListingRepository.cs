@@ -1,6 +1,6 @@
 using BookingWeb.Application.Common.Interfaces;
+using BookingWeb.Application.Common.Models;
 using BookingWeb.Application.Listings;
-using BookingWeb.Application.Models;
 using BookingWeb.Domain.Entities;
 using BookingWeb.Infrastructure.Persistence.Configurations;
 using Mapster;

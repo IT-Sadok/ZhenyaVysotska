@@ -1,4 +1,5 @@
 using BookingWeb.Domain;
+using BookingWeb.Domain.Constants;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;

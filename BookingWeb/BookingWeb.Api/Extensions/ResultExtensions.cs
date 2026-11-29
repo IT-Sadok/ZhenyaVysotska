@@ -1,4 +1,5 @@
-using BookingWeb.Application.Results;
+using BookingWeb.Application.Common.Results;
+
 namespace BookingWeb.Api.Extensions;
 
 public static class ResultExtensions

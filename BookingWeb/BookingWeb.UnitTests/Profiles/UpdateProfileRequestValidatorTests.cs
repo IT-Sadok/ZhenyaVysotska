@@ -1,5 +1,4 @@
 using BookingWeb.Application.Profiles;
-using BookingWeb.Application.Profiles.Requests;
 using FluentValidation.TestHelper;
 
 namespace BookingWeb.UnitTests.Profiles;

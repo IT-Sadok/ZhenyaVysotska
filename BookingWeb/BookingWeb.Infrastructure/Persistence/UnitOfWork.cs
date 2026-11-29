@@ -1,6 +1,6 @@
 using BookingWeb.Application.Bookings;
 using BookingWeb.Application.Common.Interfaces;
-using BookingWeb.Application.Results;
+using BookingWeb.Application.Common.Results;
 using BookingWeb.Infrastructure.Persistence.Configurations;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;

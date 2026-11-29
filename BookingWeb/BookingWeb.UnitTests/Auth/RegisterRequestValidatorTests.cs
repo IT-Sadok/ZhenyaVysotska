@@ -1,6 +1,7 @@
 using BookingWeb.Application.Auth.Requests;
 using BookingWeb.Application.Auth.Validators;
 using BookingWeb.Domain;
+using BookingWeb.Domain.Constants;
 using FluentValidation.TestHelper;
 
 namespace BookingWeb.UnitTests.Auth;

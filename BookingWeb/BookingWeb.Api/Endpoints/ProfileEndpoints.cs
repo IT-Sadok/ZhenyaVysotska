@@ -1,7 +1,6 @@
 using BookingWeb.Api.Extensions;
 using BookingWeb.Application.Common.Interfaces;
 using BookingWeb.Application.Profiles;
-using BookingWeb.Application.Profiles.Requests;
 
 namespace BookingWeb.Api.Endpoints;
 

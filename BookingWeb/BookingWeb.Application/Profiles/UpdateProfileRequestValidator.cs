@@ -1,4 +1,3 @@
-using BookingWeb.Application.Profiles.Requests;
 using FluentValidation;
 
 namespace BookingWeb.Application.Profiles;

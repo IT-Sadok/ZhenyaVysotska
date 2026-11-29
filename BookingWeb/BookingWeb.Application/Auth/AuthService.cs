@@ -1,8 +1,8 @@
 using BookingWeb.Application.Auth.Requests;
 using BookingWeb.Application.Auth.Responses;
 using BookingWeb.Application.Common.Interfaces;
-using BookingWeb.Application.Results;
-using BookingWeb.Domain;
+using BookingWeb.Application.Common.Results;
+using BookingWeb.Domain.Constants;
 
 namespace BookingWeb.Application.Auth;
 

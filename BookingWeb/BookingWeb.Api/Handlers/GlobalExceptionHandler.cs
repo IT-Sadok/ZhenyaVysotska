@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 
-namespace BookingWeb.Api;
+namespace BookingWeb.Api.Handlers;
 
 public sealed class GlobalExceptionHandler : IExceptionHandler
 {

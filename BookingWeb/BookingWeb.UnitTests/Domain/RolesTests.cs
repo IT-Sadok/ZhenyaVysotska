@@ -1,4 +1,4 @@
-using BookingWeb.Domain;
+using BookingWeb.Domain.Constants;
 using Shouldly;
 
 namespace BookingWeb.UnitTests.Domain;

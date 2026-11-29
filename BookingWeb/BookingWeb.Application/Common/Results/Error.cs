@@ -1,4 +1,4 @@
-namespace BookingWeb.Application.Results;
+namespace BookingWeb.Application.Common.Results;
 
 public enum ErrorType
 {

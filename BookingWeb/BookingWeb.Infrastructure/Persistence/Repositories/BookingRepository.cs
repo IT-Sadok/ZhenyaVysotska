@@ -1,5 +1,5 @@
 using BookingWeb.Application.Common.Interfaces;
-using BookingWeb.Application.Models;
+using BookingWeb.Application.Common.Models;
 using BookingWeb.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 

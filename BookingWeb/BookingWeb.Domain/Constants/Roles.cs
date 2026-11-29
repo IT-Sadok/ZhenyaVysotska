@@ -1,4 +1,4 @@
-namespace BookingWeb.Domain;
+namespace BookingWeb.Domain.Constants;
 
 public static class Roles
 {

@@ -3,6 +3,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using BookingWeb.Application.Listings.Requests;
 using BookingWeb.Domain;
+using BookingWeb.Domain.Constants;
 using BookingWeb.IntegrationTests.Infrastructure;
 using Shouldly;
 
