@@ -1,10 +1,9 @@
-using System.Security.Claims;
 using System.Text;
 using BookingWeb.Application.Common.Constants;
 using BookingWeb.Application.Common.Interfaces;
 using BookingWeb.Application.Common.Settings;
 using System.Threading.RateLimiting;
-using BookingWeb.Domain;
+using BookingWeb.Domain.Constants;
 using BookingWeb.Infrastructure.Authentication;
 using BookingWeb.Infrastructure.Geocoding;
 using BookingWeb.Infrastructure.Identity;

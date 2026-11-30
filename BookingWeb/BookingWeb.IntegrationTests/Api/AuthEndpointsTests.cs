@@ -6,6 +6,7 @@ using BookingWeb.Application.Auth;
 using BookingWeb.Application.Auth.Requests;
 using BookingWeb.Application.Auth.Responses;
 using BookingWeb.Domain;
+using BookingWeb.Domain.Constants;
 using BookingWeb.Infrastructure.Persistence;
 using BookingWeb.IntegrationTests.Infrastructure;
 using Microsoft.EntityFrameworkCore;

@@ -1,6 +1,6 @@
+using BookingWeb.Application.Common.Models;
+using BookingWeb.Application.Common.Results;
 using BookingWeb.Application.Listings.Requests;
-using BookingWeb.Application.Models;
-using BookingWeb.Application.Results;
 
 namespace BookingWeb.Application.Listings;
 

@@ -1,4 +1,5 @@
 using System.Threading.RateLimiting;
+using BookingWeb.Api;
 using BookingWeb.Application.Common.Interfaces;
 using BookingWeb.Infrastructure.Geocoding;
 using BookingWeb.Infrastructure.Persistence;

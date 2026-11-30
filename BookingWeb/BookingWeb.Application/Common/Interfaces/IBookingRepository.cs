@@ -1,4 +1,4 @@
-using BookingWeb.Application.Models;
+using BookingWeb.Application.Common.Models;
 using BookingWeb.Domain.Entities;
 
 namespace BookingWeb.Application.Common.Interfaces;

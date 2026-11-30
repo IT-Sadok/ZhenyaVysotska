@@ -2,9 +2,9 @@ using BookingWeb.Api.Extensions;
 using BookingWeb.Application.Common.Interfaces;
 using BookingWeb.Application.Bookings;
 using BookingWeb.Application.Common.Constants;
+using BookingWeb.Application.Common.Models;
 using BookingWeb.Application.Listings;
 using BookingWeb.Application.Listings.Requests;
-using BookingWeb.Application.Models;
 
 namespace BookingWeb.Api.Endpoints;
 

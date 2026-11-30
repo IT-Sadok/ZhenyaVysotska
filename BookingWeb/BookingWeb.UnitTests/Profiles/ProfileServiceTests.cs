@@ -1,10 +1,11 @@
 using BookingWeb.Application.Common.Interfaces;
+using BookingWeb.Application.Common.Results;
 using BookingWeb.Application.Profiles;
-using BookingWeb.Application.Profiles.Requests;
-using BookingWeb.Application.Results;
 using BookingWeb.Domain.Entities;
 using Moq;
 using Shouldly;
+
+namespace BookingWeb.UnitTests.Profiles;
 
 public sealed class ProfileServiceTests
 {

@@ -1,6 +1,5 @@
 using BookingWeb.Application.Common.Interfaces;
-using BookingWeb.Application.Profiles.Requests;
-using BookingWeb.Application.Results;
+using BookingWeb.Application.Common.Results;
 using Mapster;
 
 namespace BookingWeb.Application.Profiles;

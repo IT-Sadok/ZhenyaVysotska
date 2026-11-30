@@ -8,6 +8,7 @@ using BookingWeb.Application.Common;
 using BookingWeb.Application.Listings;
 using BookingWeb.Application.Listings.Requests;
 using BookingWeb.Domain;
+using BookingWeb.Domain.Constants;
 
 namespace BookingWeb.IntegrationTests.Infrastructure;
 

@@ -1,7 +1,5 @@
 using BookingWeb.Application.Admin;
 using BookingWeb.Application.Common.Constants;
-using BookingWeb.Application.Models;
-using BookingWeb.Domain;
 using FluentValidation.TestHelper;
 
 namespace BookingWeb.UnitTests.Admin;

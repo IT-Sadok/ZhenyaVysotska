@@ -1,5 +1,6 @@
 using BookingWeb.Application.Auth.Requests;
 using BookingWeb.Domain;
+using BookingWeb.Domain.Constants;
 using FluentValidation;
 
 namespace BookingWeb.Application.Auth.Validators;

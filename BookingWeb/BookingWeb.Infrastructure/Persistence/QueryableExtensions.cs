@@ -1,4 +1,4 @@
-using BookingWeb.Application.Models;
+using BookingWeb.Application.Common.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace BookingWeb.Infrastructure.Persistence;

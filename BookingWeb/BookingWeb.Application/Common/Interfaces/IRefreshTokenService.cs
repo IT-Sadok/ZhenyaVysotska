@@ -1,4 +1,4 @@
-using BookingWeb.Application.Results;
+using BookingWeb.Application.Common.Results;
 
 namespace BookingWeb.Application.Common.Interfaces;
 

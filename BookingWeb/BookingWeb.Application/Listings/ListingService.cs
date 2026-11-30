@@ -1,8 +1,8 @@
 using BookingWeb.Application.Common;
 using BookingWeb.Application.Common.Interfaces;
+using BookingWeb.Application.Common.Models;
+using BookingWeb.Application.Common.Results;
 using BookingWeb.Application.Listings.Requests;
-using BookingWeb.Application.Models;
-using BookingWeb.Application.Results;
 using BookingWeb.Domain.Entities;
 using BookingWeb.Domain.ValueObjects;
 using Mapster;

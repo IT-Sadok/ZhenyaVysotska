@@ -1,6 +1,6 @@
 using FluentValidation;
 
-namespace BookingWeb.Application.Models;
+namespace BookingWeb.Application.Common.Models;
 
 public sealed class PageRequestValidator : AbstractValidator<PageRequest>
 {
