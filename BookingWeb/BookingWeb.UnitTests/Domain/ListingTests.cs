@@ -73,13 +73,13 @@ public sealed class ListingTests
     [Fact]
     public void Create_ShouldThrow_WhenHostIdIsEmpty()
     {
-        Should.Throw<ArgumentException>(() => CreateListing(hostId: Guid.Empty));
+        Should.Throw<ArgumentException>(() => CreateListing(Guid.Empty));
     }
 
     [Fact]
     public void Create_ShouldReportHostIdAsParamName_WhenHostIdIsEmpty()
     {
-        var exception = Should.Throw<ArgumentException>(() => CreateListing(hostId: Guid.Empty));
+        var exception = Should.Throw<ArgumentException>(() => CreateListing(Guid.Empty));
 
         exception.ParamName.ShouldBe("hostId");
     }
@@ -163,7 +163,7 @@ public sealed class ListingTests
 
         Should.Throw<ArgumentException>(() =>
             listing.Update("New title", null, "Lesser Poland", "Krakow", "Rynek 1",
-                pricePerNight: 0m, maxGuests: 4));
+                0m, 4));
 
         listing.Title.ShouldBe("Loft");
         listing.Region.ShouldBe("Ivano-Frankivsk Oblast");
@@ -217,5 +217,90 @@ public sealed class ListingTests
         listing.Deactivate();
 
         listing.IsActive.ShouldBeFalse();
+    }
+
+    [Fact]
+    public void SetExternalReference_ShouldStoreTrimmedValues_WhenValuesHaveSurroundingSpaces()
+    {
+        var listing = CreateListing();
+
+        listing.SetExternalReference(" company ", "  101a  ");
+
+        listing.ExternalSource.ShouldBe("company");
+        listing.ExternalId.ShouldBe("101a");
+    }
+
+    [Fact]
+    public void SetExternalReference_ShouldReportExternalIdAsParamName_WhenExternalIdIsNull()
+    {
+        var listing = CreateListing();
+
+        var exception = Should.Throw<ArgumentNullException>(() =>
+            listing.SetExternalReference("company", null!));
+
+        exception.ParamName.ShouldBe("externalId");
+    }
+
+    [Fact]
+    public void SetExternalReference_ShouldReportExternalSourceAsParamName_WhenExternalSourceIsNull()
+    {
+        var listing = CreateListing();
+
+        var exception = Should.Throw<ArgumentNullException>(() =>
+            listing.SetExternalReference(null!, "101a"));
+
+        exception.ParamName.ShouldBe("externalSource");
+    }
+
+    [Theory]
+    [InlineData("", "101a", "externalSource")]
+    [InlineData("company", "", "externalId")]
+    [InlineData("   ", "101a", "externalSource")]
+    [InlineData("company", "   ", "externalId")]
+    public void SetExternalReference_ShouldThrow_WhenExternalReferenceIsBlank(
+        string externalSource,
+        string externalId,
+        string expectedParamName)
+    {
+        var listing = CreateListing();
+
+        var exception = Should.Throw<ArgumentException>(() =>
+            listing.SetExternalReference(externalSource, externalId));
+
+        exception.ParamName.ShouldBe(expectedParamName);
+    }
+
+    [Fact]
+    public void SetExternalReference_ShouldThrowInvalidOperation_WhenReferenceAlreadySet()
+    {
+        var listing = CreateListing();
+        listing.SetExternalReference("company", "101a");
+
+        Should.Throw<InvalidOperationException>(() => listing.SetExternalReference("company", "101b"));
+    }
+
+    [Fact]
+    public void SetExternalReference_ShouldKeepOldValues_WhenValuesAlreadySet()
+    {
+        var listing = CreateListing();
+        listing.SetExternalReference("company", "101a");
+
+        Should.Throw<InvalidOperationException>(() => listing.SetExternalReference("another company", "101b"));
+
+        listing.ExternalSource.ShouldBe("company");
+        listing.ExternalId.ShouldBe("101a");
+    }
+
+    [Fact]
+    public void SetExternalReference_ShouldThrowAndKeepNull_WhenExternalIdIsBlank()
+    {
+        var listing = CreateListing();
+
+        var exception = Should.Throw<ArgumentException>(() =>
+            listing.SetExternalReference("company", " "));
+
+        exception.ParamName.ShouldBe("externalId");
+        listing.ExternalId.ShouldBeNull();
+        listing.ExternalSource.ShouldBeNull();
     }
 }

@@ -43,6 +43,31 @@ public sealed class ListingRepository : IListingRepository
         return _db.Listings.FirstOrDefaultAsync(l => l.Id == listingId && l.HostId == hostId, ct);
     }
 
+    public Task<Listing?> GetByExternalIdAsync(
+        string externalSource, string externalId, CancellationToken ct = default)
+    {
+        return _db.Listings
+            .AsNoTracking()
+            .FirstOrDefaultAsync(l => l.ExternalSource == externalSource && l.ExternalId == externalId, ct);
+    }
+
+    public async Task<IReadOnlySet<string>> GetExistingExternalIdsAsync(
+        string externalSource, IReadOnlyCollection<string> externalIds, CancellationToken ct = default)
+    {
+        if (externalIds.Count == 0)
+        {
+            return new HashSet<string>();
+        }
+        
+        var existing = await _db.Listings
+            .AsNoTracking()
+            .Where(l => l.ExternalSource == externalSource && externalIds.Contains(l.ExternalId!))
+            .Select(l => l.ExternalId!)
+            .ToListAsync(ct);
+
+        return existing.ToHashSet();
+    }
+
     public Task<PagedResult<HostListingDto>> GetByHostAsync(
         Guid hostId, PageRequest request, CancellationToken ct = default)
     {
