@@ -9,7 +9,9 @@ public class UserProfile
     public string LastName { get; private set; } = null!;
     public string? Bio { get; private set; }
     public string? AvatarUrl { get; private set; }
-    
+    public string? ExternalSource { get; private set; }
+    public string? ExternalId { get; private set; }
+
     private UserProfile() {}
 
     public static UserProfile Create(Guid userId, string firstName, string lastName)
@@ -37,5 +39,19 @@ public class UserProfile
     public void UpdateAvatar(string? avatarUrl)
     {
         AvatarUrl = string.IsNullOrWhiteSpace(avatarUrl) ? null : avatarUrl.Trim();
+    }
+
+    public void SetExternalReference(string externalSource, string externalId)
+    {
+        if (ExternalId != null || ExternalSource != null)
+        {
+            throw new InvalidOperationException("External reference is already set.");
+        }
+       
+        Guard.Against.NullOrWhiteSpace(externalSource);
+        Guard.Against.NullOrWhiteSpace(externalId);
+
+        ExternalSource = externalSource.Trim();
+        ExternalId = externalId.Trim();
     }
 }

@@ -103,6 +103,14 @@ namespace BookingWeb.Infrastructure.Migrations
                         .HasMaxLength(2000)
                         .HasColumnType("character varying(2000)");
 
+                    b.Property<string>("ExternalId")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("ExternalSource")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
                     b.Property<Guid>("HostId")
                         .HasColumnType("uuid");
 
@@ -171,8 +179,15 @@ namespace BookingWeb.Infrastructure.Migrations
                         .HasDatabaseName("IX_Listings_CreatedAtUtc_Active")
                         .HasFilter("\"IsActive\"");
 
+                    b.HasIndex("ExternalSource", "ExternalId")
+                        .IsUnique()
+                        .HasDatabaseName("IX_Listings_ExternalSource_ExternalId")
+                        .HasFilter("\"ExternalSource\" IS NOT NULL");
+
                     b.ToTable("Listings", null, t =>
                         {
+                            t.HasCheckConstraint("CK_Listings_ExternalReference_BothOrNone", "(\"ExternalSource\" IS NULL) = (\"ExternalId\" IS NULL)");
+
                             t.HasCheckConstraint("CK_Listings_Latitude_Range", "\"Latitude\" BETWEEN -90 AND 90");
 
                             t.HasCheckConstraint("CK_Listings_Longitude_Range", "\"Longitude\" BETWEEN -180 AND 180");
@@ -233,6 +248,14 @@ namespace BookingWeb.Infrastructure.Migrations
                         .HasMaxLength(1000)
                         .HasColumnType("character varying(1000)");
 
+                    b.Property<string>("ExternalId")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("ExternalSource")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
                     b.Property<string>("FirstName")
                         .IsRequired()
                         .HasMaxLength(128)
@@ -245,7 +268,15 @@ namespace BookingWeb.Infrastructure.Migrations
 
                     b.HasKey("UserId");
 
-                    b.ToTable("UserProfiles", (string)null);
+                    b.HasIndex("ExternalSource", "ExternalId")
+                        .IsUnique()
+                        .HasDatabaseName("IX_UserProfiles_ExternalSource_ExternalId")
+                        .HasFilter("\"ExternalSource\" IS NOT NULL");
+
+                    b.ToTable("UserProfiles", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_UserProfiles_ExternalReference_BothOrNone", "(\"ExternalSource\" IS NULL) = (\"ExternalId\" IS NULL)");
+                        });
                 });
 
             modelBuilder.Entity("BookingWeb.Infrastructure.Identity.ApplicationUser", b =>
