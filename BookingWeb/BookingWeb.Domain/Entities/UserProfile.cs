@@ -12,12 +12,12 @@ public class UserProfile
     public string? ExternalSource { get; private set; }
     public string? ExternalId { get; private set; }
 
-    private UserProfile() {}
+    private UserProfile() { }
 
     public static UserProfile Create(Guid userId, string firstName, string lastName)
     {
         Guard.Against.Default(userId);
-        var profile = new UserProfile {UserId =  userId};
+        var profile = new UserProfile { UserId = userId };
         profile.UpdateName(firstName, lastName);
         return profile;
     }
@@ -43,14 +43,14 @@ public class UserProfile
 
     public void SetExternalReference(string externalSource, string externalId)
     {
+        Guard.Against.NullOrWhiteSpace(externalSource);
+        Guard.Against.NullOrWhiteSpace(externalId);
+        
         if (ExternalId != null || ExternalSource != null)
         {
             throw new InvalidOperationException("External reference is already set.");
         }
-       
-        Guard.Against.NullOrWhiteSpace(externalSource);
-        Guard.Against.NullOrWhiteSpace(externalId);
-
+        
         ExternalSource = externalSource.Trim();
         ExternalId = externalId.Trim();
     }
