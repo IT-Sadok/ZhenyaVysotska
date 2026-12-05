@@ -79,6 +79,7 @@ public sealed class Listing
     {
         Guard.Against.Null(location);
         Guard.Against.Null(publicLocation);
+        
         if (publicLocation == location)
         {
             throw new ArgumentException(
@@ -91,13 +92,13 @@ public sealed class Listing
 
     public void SetExternalReference(string externalSource, string externalId)
     {
+        Guard.Against.NullOrWhiteSpace(externalSource);
+        Guard.Against.NullOrWhiteSpace(externalId);
+        
         if (ExternalId != null || ExternalSource != null)
         {
             throw new InvalidOperationException("External reference is already set.");
         }
-       
-        Guard.Against.NullOrWhiteSpace(externalSource);
-        Guard.Against.NullOrWhiteSpace(externalId);
 
         ExternalSource = externalSource.Trim();
         ExternalId = externalId.Trim();
