@@ -2,6 +2,7 @@ using BookingWeb.Application.Admin;
 using BookingWeb.Application.Auth;
 using BookingWeb.Application.Common.Models;
 using BookingWeb.Application.Common.Results;
+using BookingWeb.Application.Import.Identity;
 
 namespace BookingWeb.Application.Common.Interfaces;
 
@@ -19,4 +20,12 @@ public interface IIdentityService
     Task<Result<UserDto>> GetUserByIdAsync(Guid userId, CancellationToken ct = default);
     
     Task<PagedResult<UserDto>> GetUsersAsync(UserFilterDto filter, CancellationToken ct = default);
+
+    Task<IReadOnlySet<string>> GetExistingEmailsAsync(
+        IReadOnlyCollection<string> emails, CancellationToken ct = default);
+
+    IReadOnlyList<IPreparedImportUser> PrepareImportUsers(
+        IReadOnlyList<ImportUserRequest> users, string defaultPassword, CancellationToken ct = default);
+    
+    void StageImportUsers(IEnumerable<IPreparedImportUser> preparedUsers);
 }
