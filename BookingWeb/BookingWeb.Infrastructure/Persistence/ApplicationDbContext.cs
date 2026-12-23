@@ -20,6 +20,8 @@ public class ApplicationDbContext
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
     public DbSet<Listing> Listings => Set<Listing>();
     public DbSet<Booking> Bookings => Set<Booking>();
+    public DbSet<ImportJob> ImportJobs => Set<ImportJob>();
+    public DbSet<ImportError> ImportErrors => Set<ImportError>();
     
     protected override void OnModelCreating(ModelBuilder builder)
     {

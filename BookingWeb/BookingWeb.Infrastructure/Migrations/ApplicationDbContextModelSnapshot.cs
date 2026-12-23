@@ -81,6 +81,111 @@ namespace BookingWeb.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("BookingWeb.Domain.Entities.ImportError", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("HostExternalId")
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("ImportJobId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("LineNumber")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("ListingExternalId")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Message")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ImportJobId", "LineNumber");
+
+                    b.ToTable("ImportErrors", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_ImportErrors_LineNumber_Positive", "\"LineNumber\" >= 1");
+                        });
+                });
+
+            modelBuilder.Entity("BookingWeb.Domain.Entities.ImportJob", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Cursor")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ErrorCount")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("ExternalSource")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<int>("FailedLines")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("FileHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<long>("FileSize")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTimeOffset?>("FinishedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("ImportedHosts")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ImportedListings")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SkippedHosts")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTimeOffset?>("StartedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ImportJobs", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_ImportJobs_Counters_NonNegative", "\"ImportedHosts\" >= 0 AND \"SkippedHosts\" >= 0 AND \"FailedLines\" >= 0 AND \"ImportedListings\" >= 0 AND \"ErrorCount\" >= 0");
+
+                            t.HasCheckConstraint("CK_ImportJobs_Cursor_NonNegative", "\"Cursor\" >= 0");
+
+                            t.HasCheckConstraint("CK_ImportJobs_FileSize_NonNegative", "\"FileSize\" >= 0");
+                        });
+                });
+
             modelBuilder.Entity("BookingWeb.Domain.Entities.Listing", b =>
                 {
                     b.Property<Guid>("Id")
@@ -509,6 +614,15 @@ namespace BookingWeb.Infrastructure.Migrations
                         .WithMany()
                         .HasForeignKey("ListingId")
                         .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("BookingWeb.Domain.Entities.ImportError", b =>
+                {
+                    b.HasOne("BookingWeb.Domain.Entities.ImportJob", null)
+                        .WithMany()
+                        .HasForeignKey("ImportJobId")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
