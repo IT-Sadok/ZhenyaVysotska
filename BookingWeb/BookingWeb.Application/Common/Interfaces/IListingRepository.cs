@@ -20,5 +20,11 @@ public interface IListingRepository
     Task<IReadOnlyList<ListingMarkerDto>> GetMarkersAsync(
         ListingSearchCriteria criteria, int take, CancellationToken ct = default);
 
+    Task<Listing?> GetByExternalIdAsync(
+        string externalSource, string externalId, CancellationToken ct = default);
+
+    Task<IReadOnlySet<string>> GetExistingExternalIdsAsync(
+        string externalSource, IReadOnlyCollection<string> externalIds, CancellationToken ct = default);
+
     void Add(Listing listing);
 }

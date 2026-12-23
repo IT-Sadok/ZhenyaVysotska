@@ -18,6 +18,8 @@ public sealed class Listing
     public int MaxGuests { get; private set; }
     public bool IsActive { get; private set; }
     public DateTimeOffset CreatedAtUtc { get; private set; }
+    public string? ExternalSource { get; private set; }
+    public string? ExternalId { get; private set; }
 
     private Listing() { }
 
@@ -85,6 +87,20 @@ public sealed class Listing
 
         Location = location;
         PublicLocation = publicLocation;
+    }
+
+    public void SetExternalReference(string externalSource, string externalId)
+    {
+        if (ExternalId != null || ExternalSource != null)
+        {
+            throw new InvalidOperationException("External reference is already set.");
+        }
+       
+        Guard.Against.NullOrWhiteSpace(externalSource);
+        Guard.Against.NullOrWhiteSpace(externalId);
+
+        ExternalSource = externalSource.Trim();
+        ExternalId = externalId.Trim();
     }
 
     public void Deactivate()
