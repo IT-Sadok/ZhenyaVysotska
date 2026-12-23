@@ -24,14 +24,14 @@ public sealed class ImportLineClassifier
 
         if (!line.IsSuccess)
         {
-            return ImportBatchItem.LineFailed(line.LineNumber, line.Error);
+            return ImportBatchItem.CreateFailedLine(line.LineNumber, line.Error);
         }
 
         var host = line.Host;
         var hostResult = _hostValidator.Validate(host);
         if (!hostResult.IsValid)
         {
-            return ImportBatchItem.HostRejected(line.LineNumber, host, WithDetails(ImportErrors.InvalidHost, hostResult));
+            return ImportBatchItem.CreateRejectedHost(line.LineNumber, host, WithDetails(ImportErrors.InvalidHost, hostResult));
         }
 
         var validListings = new List<ImportListingDto>();
@@ -58,7 +58,7 @@ public sealed class ImportLineClassifier
             }
         }
 
-        return ImportBatchItem.Accepted(line.LineNumber, host, validListings, listingErrors);
+        return ImportBatchItem.CreateAccepted(line.LineNumber, host, validListings, listingErrors);
     }
 
     private static Error WithDetails(Error error, ValidationResult result) =>

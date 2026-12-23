@@ -21,12 +21,12 @@ public sealed class ImportBatchDeduplicator
 
         if (_hostExternalIds.Contains(host.ExternalId!))
         {
-            return ImportBatchItem.HostRejected(item.LineNumber, host, ImportErrors.DuplicateHostInFile, item.Errors);
+            return ImportBatchItem.CreateRejectedHost(item.LineNumber, host, ImportErrors.DuplicateHostInFile, item.Errors);
         }
 
         if (_emails.Contains(host.Email!))
         {
-            return ImportBatchItem.HostRejected(item.LineNumber, host, ImportErrors.DuplicateEmailInFile, item.Errors);
+            return ImportBatchItem.CreateRejectedHost(item.LineNumber, host, ImportErrors.DuplicateEmailInFile, item.Errors);
         }
 
         _hostExternalIds.Add(host.ExternalId!);
@@ -50,7 +50,7 @@ public sealed class ImportBatchDeduplicator
 
         return uniqueListings.Count == item.Listings.Count
             ? item
-            : ImportBatchItem.Accepted(item.LineNumber, host, uniqueListings, errors);
+            : ImportBatchItem.CreateAccepted(item.LineNumber, host, uniqueListings, errors);
     }
 
     public void Reset()

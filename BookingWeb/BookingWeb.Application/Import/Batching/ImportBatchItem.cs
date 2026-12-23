@@ -28,7 +28,7 @@ public sealed record ImportBatchItem
 
     public int RowCount => (HasHost ? RowsPerHost + Listings.Count : 0) + Errors.Count;
 
-    public static ImportBatchItem Accepted(
+    public static ImportBatchItem CreateAccepted(
         int lineNumber,
         ImportHostDto host,
         IReadOnlyList<ImportListingDto> listings,
@@ -38,13 +38,13 @@ public sealed record ImportBatchItem
         return new ImportBatchItem(lineNumber, host with { Listings = listings }, listingErrors);
     }
 
-    public static ImportBatchItem LineFailed(int lineNumber, Error error)
+    public static ImportBatchItem CreateFailedLine(int lineNumber, Error error)
     {
         ArgumentNullException.ThrowIfNull(error);
         return new ImportBatchItem(lineNumber, null, [new ImportLineError(lineNumber, null, null, error)]);
     }
 
-    public static ImportBatchItem HostRejected(
+    public static ImportBatchItem CreateRejectedHost(
         int lineNumber,
         ImportHostDto host,
         Error error,
